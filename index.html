@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>RAKUDA — Cross-border E-commerce Automation & AI Education</title>
+<meta name="description" content="AI-powered automation tools and educational programs for cross-border e-commerce. Operated by Naoki Kabashima, Fukuoka, Japan." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['Inter', 'Noto Sans JP', 'system-ui', 'sans-serif'],
+        },
+        colors: {
+          brand: {
+            50:  '#fff8ed', 100: '#ffeed1', 200: '#ffd99e', 300: '#ffbe6b',
+            400: '#ff9d3d', 500: '#f59e0b', 600: '#d97706', 700: '#b45309',
+            800: '#92400e', 900: '#78350f',
+          },
+          ink: {
+            900: '#0b1220', 800: '#111a2e', 700: '#1c2740', 600: '#334155',
+            500: '#475569', 400: '#64748b', 300: '#94a3b8', 200: '#cbd5e1',
+            100: '#e2e8f0', 50:  '#f1f5f9',
+          },
+        },
+        boxShadow: {
+          glow: '0 20px 60px -20px rgba(245, 158, 11, 0.35)',
+        },
+      },
+    },
+  };
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', 'Noto Sans JP', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  .gradient-text {
+    background: linear-gradient(135deg, #f59e0b 0%, #ff9d3d 60%, #fbbf24 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .glow-ring {
+    box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.15), 0 30px 80px -20px rgba(245, 158, 11, 0.45);
+  }
+  .card {
+    background: linear-gradient(180deg, rgba(28, 39, 64, 0.6) 0%, rgba(17, 26, 46, 0.6) 100%);
+    border: 1px solid rgba(148, 163, 184, 0.12);
+    backdrop-filter: blur(8px);
+    transition: all 0.25s ease;
+  }
+  .card:hover {
+    border-color: rgba(245, 158, 11, 0.45);
+    transform: translateY(-2px);
+  }
+  /* Language toggle */
+  .lang-btn { transition: all 0.2s ease; }
+  .lang-btn.active {
+    background: linear-gradient(135deg, #f59e0b, #ff9d3d);
+    color: #0b1220;
+    font-weight: 700;
+  }
+  /* Fade-in on language switch */
+  [data-i18n] { transition: opacity 0.15s ease; }
+  body.lang-switching [data-i18n] { opacity: 0.3; }
+</style>
+</head>
+<body class="bg-ink-900 text-ink-100 antialiased">
+
+<!-- ===== Header ===== -->
+<header class="sticky top-0 z-50 backdrop-blur-md bg-ink-900/70 border-b border-white/5">
+  <nav class="max-w-6xl mx-auto px-6 lg:px-8 py-4 flex items-center justify-between gap-4">
+    <a href="#top" class="flex items-center gap-3">
+      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-400 to-brand-600 grid place-items-center font-extrabold text-ink-900">R</div>
+      <span class="font-bold text-lg tracking-tight">RAKUDA</span>
+    </a>
+    <ul class="hidden md:flex items-center gap-8 text-sm text-ink-200">
+      <li><a class="hover:text-brand-400 transition" href="#services" data-i18n="nav_services">Services</a></li>
+      <li><a class="hover:text-brand-400 transition" href="#products" data-i18n="nav_products">Products</a></li>
+      <li><a class="hover:text-brand-400 transition" href="#about" data-i18n="nav_about">About</a></li>
+      <li><a class="hover:text-brand-400 transition" href="#compliance" data-i18n="nav_compliance">Compliance</a></li>
+      <li><a class="hover:text-brand-400 transition" href="#contact" data-i18n="nav_contact">Contact</a></li>
+    </ul>
+    <div class="flex items-center gap-3">
+      <!-- Language toggle -->
+      <div class="flex items-center rounded-lg border border-white/10 overflow-hidden text-xs font-semibold">
+        <button id="lang-en" class="lang-btn active px-3 py-1.5 text-ink-100" onclick="setLang('en')">EN</button>
+        <button id="lang-ja" class="lang-btn px-3 py-1.5 text-ink-100" onclick="setLang('ja')">日本語</button>
+      </div>
+      <a href="#contact" class="hidden sm:inline-block text-sm font-semibold px-4 py-2 rounded-lg bg-brand-500 hover:bg-brand-400 text-ink-900 transition" data-i18n="cta_header">Get in touch</a>
+    </div>
+  </nav>
+</header>
+
+<!-- ===== Hero ===== -->
+<section id="top" class="relative overflow-hidden">
+  <div class="absolute inset-0 grid-bg opacity-50"></div>
+  <div class="absolute -top-40 -right-40 w-[600px] h-[600px] rounded-full bg-brand-500/10 blur-3xl"></div>
+  <div class="absolute -bottom-40 -left-40 w-[600px] h-[600px] rounded-full bg-brand-400/10 blur-3xl"></div>
+
+  <div class="relative max-w-6xl mx-auto px-6 lg:px-8 pt-20 lg:pt-32 pb-20 lg:pb-32 grid lg:grid-cols-12 gap-12 items-center">
+    <div class="lg:col-span-7">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-300 text-xs font-semibold tracking-wide uppercase">
+        <span class="w-1.5 h-1.5 rounded-full bg-brand-400 animate-pulse"></span>
+        <span data-i18n="hero_tag">Cross-border E-commerce × AI</span>
+      </div>
+      <h1 class="mt-6 text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.05] tracking-tight">
+        <span class="gradient-text" data-i18n="hero_title_1">Bridging Japanese Products</span><br />
+        <span data-i18n="hero_title_2">to the Global Market</span><br />
+        <span class="text-ink-100" data-i18n="hero_title_3">with AI Automation.</span>
+      </h1>
+      <p class="mt-6 text-lg text-ink-300 max-w-2xl" data-i18n="hero_desc">
+        RAKUDA is an independent operation by Naoki Kabashima, based in Fukuoka, Japan.
+        We combine hands-on cross-border resale, AI-driven listing automation, and
+        educational programs into a single integrated practice.
+      </p>
+      <div class="mt-10 flex flex-wrap items-center gap-4">
+        <a href="#services" class="px-6 py-3 rounded-xl bg-brand-500 hover:bg-brand-400 text-ink-900 font-semibold transition shadow-glow" data-i18n="hero_cta_primary">
+          Explore What We Do
+        </a>
+        <a href="#about" class="px-6 py-3 rounded-xl border border-white/10 hover:border-brand-400 text-ink-100 font-semibold transition" data-i18n="hero_cta_secondary">
+          About the Operator
+        </a>
+      </div>
+      <div class="mt-12 grid grid-cols-3 gap-6 max-w-xl">
+        <div>
+          <div class="text-3xl font-bold gradient-text">3</div>
+          <div class="text-xs uppercase tracking-wider text-ink-400 mt-1" data-i18n="stat_pillars">Business pillars</div>
+        </div>
+        <div>
+          <div class="text-3xl font-bold gradient-text">8</div>
+          <div class="text-xs uppercase tracking-wider text-ink-400 mt-1" data-i18n="stat_marketplaces">JP marketplaces tracked</div>
+        </div>
+        <div>
+          <div class="text-3xl font-bold gradient-text">100%</div>
+          <div class="text-xs uppercase tracking-wider text-ink-400 mt-1" data-i18n="stat_public">Public data only</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lg:col-span-5">
+      <div class="relative mx-auto max-w-sm">
+        <div class="absolute inset-0 rounded-3xl bg-gradient-to-br from-brand-400/30 to-brand-600/30 blur-2xl"></div>
+        <div class="relative rounded-3xl overflow-hidden glow-ring bg-ink-800">
+          <img src="profile.png" alt="Naoki Kabashima — Operator of RAKUDA" class="w-full aspect-square object-cover" />
+        </div>
+        <div class="mt-5 text-center">
+          <div class="text-xl font-bold" data-i18n="profile_name">Naoki Kabashima</div>
+          <div class="text-sm text-ink-400 mt-1" data-i18n="profile_role">Founder & Operator · Fukuoka, Japan</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Services ===== -->
+<section id="services" class="relative py-24 lg:py-32 border-t border-white/5">
+  <div class="max-w-6xl mx-auto px-6 lg:px-8">
+    <div class="max-w-3xl">
+      <div class="text-brand-400 text-sm font-semibold uppercase tracking-widest" data-i18n="services_eyebrow">What we do</div>
+      <h2 class="mt-3 text-3xl lg:text-5xl font-extrabold leading-tight" data-i18n="services_title">
+        Three pillars, one integrated practice.
+      </h2>
+      <p class="mt-5 text-ink-300 text-lg" data-i18n="services_desc">
+        Active resale operations feed product knowledge into our tools. Our tools and
+        teaching programs reinvest that knowledge back into the community of independent sellers.
+      </p>
+    </div>
+
+    <div class="mt-16 grid md:grid-cols-3 gap-6">
+      <!-- Service 1 -->
+      <div class="card rounded-2xl p-7">
+        <div class="w-12 h-12 rounded-xl bg-brand-500/10 border border-brand-500/30 grid place-items-center text-brand-400 font-bold text-lg">01</div>
+        <h3 class="mt-5 text-xl font-bold" data-i18n="svc1_title">Cross-border Resale Operations</h3>
+        <p class="mt-3 text-ink-300 text-sm leading-relaxed" data-i18n="svc1_desc">
+          Our active revenue source. We list curated Japanese products on global marketplaces
+          including eBay and Joom, leveraging public listing data from Japanese marketplaces
+          to identify items with international resale potential.
+        </p>
+        <ul class="mt-5 space-y-2 text-sm text-ink-300">
+          <li class="flex gap-2"><span class="text-brand-400">▸</span> <span data-i18n="svc1_li1">Public product listing analysis</span></li>
+          <li class="flex gap-2"><span class="text-brand-400">▸</span> <span data-i18n="svc1_li2">Cross-marketplace pricing intelligence</span></li>
+          <li class="flex gap-2"><span class="text-brand-400">▸</span> <span data-i18n="svc1_li3">Manual approval gate for every listing</span></li>
+        </ul>
+      </div>
+
+      <!-- Service 2 -->
+      <div class="card rounded-2xl p-7">
+        <div class="w-12 h-12 rounded-xl bg-brand-500/10 border border-brand-500/30 grid place-items-center text-brand-400 font-bold text-lg">02</div>
+        <h3 class="mt-5 text-xl font-bold" data-i18n="svc2_title">AI Automation Tools</h3>
+        <p class="mt-3 text-ink-300 text-sm leading-relaxed" data-i18n="svc2_desc">
+          We develop software (internally known as "RAKUDA" and "Rakuraku") that automates
+          market research, translation, image inspection, and listing creation for independent
+          cross-border resellers.
+        </p>
+        <ul class="mt-5 space-y-2 text-sm text-ink-300">
+          <li class="flex gap-2"><span class="text-brand-400">▸</span> <span data-i18n="svc2_li1">Multi-marketplace product discovery</span></li>
+          <li class="flex gap-2"><span class="text-brand-400">▸</span> <span data-i18n="svc2_li2">AI-assisted translation & description</span></li>
+          <li class="flex gap-2"><span class="text-brand-400">▸</span> <span data-i18n="svc2_li3">Self-hosted, sold as one-time license</span></li>
+        </ul>
+      </div>
+
+      <!-- Service 3 -->
+      <div class="card rounded-2xl p-7">
+        <div class="w-12 h-12 rounded-xl bg-brand-500/10 border border-brand-500/30 grid place-items-center text-brand-400 font-bold text-lg">03</div>
+        <h3 class="mt-5 text-xl font-bold" data-i18n="svc3_title">Educational Programs</h3>
+        <p class="mt-3 text-ink-300 text-sm leading-relaxed" data-i18n="svc3_desc">
+          We teach independent resellers how to combine AI tools with cross-border e-commerce.
+          Programs are delivered through proprietary teaching materials and direct mentoring
+          for paying students.
+        </p>
+        <ul class="mt-5 space-y-2 text-sm text-ink-300">
+          <li class="flex gap-2"><span class="text-brand-400">▸</span> <span data-i18n="svc3_li1">Structured curriculum on AI × resale</span></li>
+          <li class="flex gap-2"><span class="text-brand-400">▸</span> <span data-i18n="svc3_li2">Paid materials & mentoring</span></li>
+          <li class="flex gap-2"><span class="text-brand-400">▸</span> <span data-i18n="svc3_li3">Built on real-world operations</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Products ===== -->
+<section id="products" class="relative py-24 lg:py-32 border-t border-white/5">
+  <div class="max-w-6xl mx-auto px-6 lg:px-8">
+    <div class="max-w-3xl">
+      <div class="text-brand-400 text-sm font-semibold uppercase tracking-widest" data-i18n="products_eyebrow">Our products</div>
+      <h2 class="mt-3 text-3xl lg:text-5xl font-extrabold leading-tight" data-i18n="products_title">
+        Our actual tools, running today.
+      </h2>
+      <p class="mt-5 text-ink-300 text-lg" data-i18n="products_desc">
+        A look at the in-house tools we build, operate, and continuously refine for cross-border resale and adjacent business operations.
+      </p>
+    </div>
+
+    <div class="mt-16 grid md:grid-cols-2 gap-6">
+      <!-- Product 1: RAKUDA -->
+      <div class="card rounded-2xl overflow-hidden">
+        <div class="aspect-[16/10] bg-ink-800 overflow-hidden">
+          <img src="screenshots/rakuda.png" alt="RAKUDA — Cross-border listing management system" class="w-full h-full object-cover object-top" loading="lazy" />
+        </div>
+        <div class="p-7">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="text-xs font-bold uppercase tracking-widest text-brand-400">Flagship</span>
+            <span class="text-xs text-ink-400" data-i18n="prod1_status">In daily use</span>
+          </div>
+          <h3 class="text-xl font-bold">RAKUDA</h3>
+          <p class="mt-3 text-ink-300 text-sm leading-relaxed" data-i18n="prod1_desc">
+            Cross-border listing management system. Centralizes product catalog, listing operations, seller management, and order tracking across multiple global marketplaces.
+          </p>
+        </div>
+      </div>
+
+      <!-- Product 2: Rakuraku -->
+      <div class="card rounded-2xl overflow-hidden">
+        <div class="aspect-[16/10] bg-ink-800 overflow-hidden">
+          <img src="screenshots/rakuraku.png" alt="Rakuraku — Research pipeline for cross-border resale" class="w-full h-full object-cover object-top" loading="lazy" />
+        </div>
+        <div class="p-7">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="text-xs font-bold uppercase tracking-widest text-brand-400">Pipeline</span>
+            <span class="text-xs text-ink-400" data-i18n="prod2_status">Distributed as paid software</span>
+          </div>
+          <h3 class="text-xl font-bold">Rakuraku (楽々)</h3>
+          <p class="mt-3 text-ink-300 text-sm leading-relaxed" data-i18n="prod2_desc">
+            Multi-stage research pipeline for cross-border resellers. Public-data collection, market analysis, AI-assisted relevance scoring, image inspection, human approval gate, and AI translation — sold as a one-time license to independent operators.
+          </p>
+        </div>
+      </div>
+
+      <!-- Product 3: eBay Manager -->
+      <div class="card rounded-2xl overflow-hidden">
+        <div class="aspect-[16/10] bg-ink-800 overflow-hidden">
+          <img src="screenshots/ebay-manager.png" alt="eBay Manager — Marketing analytics for eBay sellers" class="w-full h-full object-cover object-top" loading="lazy" />
+        </div>
+        <div class="p-7">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="text-xs font-bold uppercase tracking-widest text-brand-400">Analytics</span>
+            <span class="text-xs text-ink-400" data-i18n="prod3_status">In daily use</span>
+          </div>
+          <h3 class="text-xl font-bold">eBay Manager</h3>
+          <p class="mt-3 text-ink-300 text-sm leading-relaxed" data-i18n="prod3_desc">
+            AI-driven marketing analytics dashboard for eBay sellers. Account health monitoring, send-offer targeting, engagement tracking, and revenue analytics with AI-generated recommendations.
+          </p>
+        </div>
+      </div>
+
+      <!-- Product 4: Insta Manager -->
+      <div class="card rounded-2xl overflow-hidden">
+        <div class="aspect-[16/10] bg-ink-800 overflow-hidden">
+          <img src="screenshots/insta-manager.png" alt="Insta Manager — Social media post planning" class="w-full h-full object-cover object-top" loading="lazy" />
+        </div>
+        <div class="p-7">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="text-xs font-bold uppercase tracking-widest text-brand-400">Social</span>
+            <span class="text-xs text-ink-400" data-i18n="prod4_status">In development</span>
+          </div>
+          <h3 class="text-xl font-bold">Insta Manager</h3>
+          <p class="mt-3 text-ink-300 text-sm leading-relaxed" data-i18n="prod4_desc">
+            Social media post planning and analytics tool. Multi-account workspace, scheduled content planning, post drafts, and engagement metrics — supporting our educational programs and our brand outreach.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== About ===== -->
+<section id="about" class="relative py-24 lg:py-32 border-t border-white/5">
+  <div class="max-w-6xl mx-auto px-6 lg:px-8 grid lg:grid-cols-12 gap-12 items-start">
+    <div class="lg:col-span-5">
+      <div class="text-brand-400 text-sm font-semibold uppercase tracking-widest" data-i18n="about_eyebrow">About the operator</div>
+      <h2 class="mt-3 text-3xl lg:text-5xl font-extrabold leading-tight" data-i18n="about_title">
+        Built by a working seller, <br /> not a marketing team.
+      </h2>
+      <p class="mt-5 text-ink-300 text-base leading-relaxed" data-i18n="about_desc">
+        Every feature in our tools, every lesson in our programs, is rooted in daily
+        practice on real marketplaces. We are not abstract observers of e-commerce; we are
+        sellers building the tools we ourselves need.
+      </p>
+    </div>
+
+    <div class="lg:col-span-7 card rounded-2xl p-8 lg:p-10">
+      <dl class="grid sm:grid-cols-2 gap-x-8 gap-y-6 text-sm">
+        <div>
+          <dt class="text-ink-400 uppercase text-xs tracking-widest font-semibold" data-i18n="about_field_name">Legal Name</dt>
+          <dd class="mt-2 text-ink-100 text-base font-semibold" data-i18n="about_value_name">NAOKI KABASHIMA</dd>
+        </div>
+        <div>
+          <dt class="text-ink-400 uppercase text-xs tracking-widest font-semibold" data-i18n="about_field_role">Role</dt>
+          <dd class="mt-2 text-ink-100 text-base font-semibold" data-i18n="about_value_role">Founder & Sole Operator</dd>
+        </div>
+        <div class="sm:col-span-2">
+          <dt class="text-ink-400 uppercase text-xs tracking-widest font-semibold" data-i18n="about_field_address">Business Address</dt>
+          <dd class="mt-2 text-ink-100 text-base" data-i18n="about_value_address">
+            6-14-15 Maidashi, Higashi-ku, Fukuoka-shi, Fukuoka 812-0054, Japan
+          </dd>
+          <dd class="mt-1 text-ink-400 text-sm" data-i18n="about_value_address_ja">
+            〒812-0054 福岡県福岡市東区馬出 6-14-15
+          </dd>
+        </div>
+        <div>
+          <dt class="text-ink-400 uppercase text-xs tracking-widest font-semibold" data-i18n="about_field_email">Contact Email</dt>
+          <dd class="mt-2 text-ink-100 text-base">
+            <a href="mailto:naoki@rakuda.dev" class="hover:text-brand-400 transition">naoki@rakuda.dev</a>
+          </dd>
+        </div>
+        <div>
+          <dt class="text-ink-400 uppercase text-xs tracking-widest font-semibold" data-i18n="about_field_based">Based In</dt>
+          <dd class="mt-2 text-ink-100 text-base" data-i18n="about_value_based">Fukuoka, Japan 🇯🇵</dd>
+        </div>
+        <div>
+          <dt class="text-ink-400 uppercase text-xs tracking-widest font-semibold" data-i18n="about_field_markets">Primary Marketplaces</dt>
+          <dd class="mt-2 text-ink-100 text-base">eBay · Joom</dd>
+        </div>
+        <div>
+          <dt class="text-ink-400 uppercase text-xs tracking-widest font-semibold" data-i18n="about_field_lang">Languages</dt>
+          <dd class="mt-2 text-ink-100 text-base">日本語 / English</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Compliance / BrightData usage ===== -->
+<section id="compliance" class="relative py-24 lg:py-32 border-t border-white/5">
+  <div class="max-w-6xl mx-auto px-6 lg:px-8">
+    <div class="max-w-3xl">
+      <div class="text-brand-400 text-sm font-semibold uppercase tracking-widest" data-i18n="comp_eyebrow">Data & Compliance</div>
+      <h2 class="mt-3 text-3xl lg:text-5xl font-extrabold leading-tight" data-i18n="comp_title">
+        Transparent about how we use data.
+      </h2>
+      <p class="mt-5 text-ink-300 text-lg" data-i18n="comp_desc">
+        Cross-border arbitrage depends on accurate, geo-consistent market data.
+        We use third-party residential proxy services (such as BrightData)
+        strictly within their intended scope.
+      </p>
+    </div>
+
+    <div class="mt-14 grid md:grid-cols-2 gap-6">
+      <div class="card rounded-2xl p-7">
+        <h3 class="text-lg font-bold text-brand-300" data-i18n="comp_collect_title">What we collect</h3>
+        <ul class="mt-4 space-y-3 text-sm text-ink-300">
+          <li class="flex gap-3"><span class="text-brand-400 font-bold">✓</span> <span data-i18n="comp_collect_1">Publicly visible product listings (title, price, condition, shipping)</span></li>
+          <li class="flex gap-3"><span class="text-brand-400 font-bold">✓</span> <span data-i18n="comp_collect_2">Publicly displayed seller ratings</span></li>
+          <li class="flex gap-3"><span class="text-brand-400 font-bold">✓</span> <span data-i18n="comp_collect_3">Public search results from official search APIs</span></li>
+        </ul>
+      </div>
+      <div class="card rounded-2xl p-7">
+        <h3 class="text-lg font-bold text-brand-300" data-i18n="comp_never_title">What we never do</h3>
+        <ul class="mt-4 space-y-3 text-sm text-ink-300">
+          <li class="flex gap-3"><span class="text-red-400 font-bold">✕</span> <span data-i18n="comp_never_1">Log into any third-party user account</span></li>
+          <li class="flex gap-3"><span class="text-red-400 font-bold">✕</span> <span data-i18n="comp_never_2">Collect any private buyer or seller data</span></li>
+          <li class="flex gap-3"><span class="text-red-400 font-bold">✕</span> <span data-i18n="comp_never_3">Automate account creation or any transactional action</span></li>
+          <li class="flex gap-3"><span class="text-red-400 font-bold">✕</span> <span data-i18n="comp_never_4">Bypass any platform's published Terms of Use</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-10 card rounded-2xl p-7 max-w-3xl">
+      <h3 class="text-lg font-bold text-brand-300" data-i18n="comp_why_title">Why residential proxies are required</h3>
+      <p class="mt-3 text-sm text-ink-300 leading-relaxed" data-i18n="comp_why_desc">
+        Cross-border arbitrage works on data that is the same as what regular Japanese
+        consumers see. Datacenter IPs frequently receive A/B variations, throttled
+        responses, or geo-redirects that distort prices and inventory. Routing through
+        residential connections lets us collect the unmodified consumer-facing view.
+        This is the sole reason we use BrightData's residential proxy network.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Contact ===== -->
+<section id="contact" class="relative py-24 lg:py-32 border-t border-white/5">
+  <div class="max-w-4xl mx-auto px-6 lg:px-8 text-center">
+    <div class="text-brand-400 text-sm font-semibold uppercase tracking-widest" data-i18n="contact_eyebrow">Contact</div>
+    <h2 class="mt-3 text-3xl lg:text-5xl font-extrabold leading-tight" data-i18n="contact_title">
+      Get in touch.
+    </h2>
+    <p class="mt-5 text-ink-300 text-lg" data-i18n="contact_desc">
+      For partnership inquiries, educational program access, or compliance questions,
+      please reach out by email.
+    </p>
+    <div class="mt-10 inline-flex flex-col sm:flex-row items-center gap-4">
+      <a href="mailto:naoki@rakuda.dev" class="px-7 py-4 rounded-xl bg-brand-500 hover:bg-brand-400 text-ink-900 font-bold text-lg transition shadow-glow">
+        naoki@rakuda.dev
+      </a>
+      <span class="text-ink-400 text-sm" data-i18n="contact_lang_note">Replies in English / 日本語</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Footer ===== -->
+<footer class="border-t border-white/5 py-12">
+  <div class="max-w-6xl mx-auto px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-brand-400 to-brand-600 grid place-items-center font-extrabold text-ink-900 text-sm">R</div>
+      <div>
+        <div class="font-bold tracking-tight">RAKUDA</div>
+        <div class="text-xs text-ink-400" data-i18n="footer_tag">Cross-border E-commerce × AI</div>
+      </div>
+    </div>
+    <div class="text-sm text-ink-400 text-center md:text-right">
+      <div data-i18n="footer_copy">© 2026 Naoki Kabashima · Fukuoka, Japan</div>
+      <div class="mt-1" data-i18n="footer_note">All product names and trademarks belong to their respective owners.</div>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== i18n script ===== -->
+<script>
+const TRANSLATIONS = {
+  en: {
+    nav_services: "Services",
+    nav_products: "Products",
+    nav_about: "About",
+    nav_compliance: "Compliance",
+    nav_contact: "Contact",
+    cta_header: "Get in touch",
+    hero_tag: "Cross-border E-commerce × AI",
+    hero_title_1: "Bridging Japanese Products",
+    hero_title_2: "to the Global Market",
+    hero_title_3: "with AI Automation.",
+    hero_desc: "RAKUDA is an independent operation by Naoki Kabashima, based in Fukuoka, Japan. We combine hands-on cross-border resale, AI-driven listing automation, and educational programs into a single integrated practice.",
+    hero_cta_primary: "Explore What We Do",
+    hero_cta_secondary: "About the Operator",
+    stat_pillars: "Business pillars",
+    stat_marketplaces: "JP marketplaces tracked",
+    stat_public: "Public data only",
+    profile_name: "Naoki Kabashima",
+    profile_role: "Founder & Operator · Fukuoka, Japan",
+    services_eyebrow: "What we do",
+    services_title: "Three pillars, one integrated practice.",
+    services_desc: "Active resale operations feed product knowledge into our tools. Our tools and teaching programs reinvest that knowledge back into the community of independent sellers.",
+    svc1_title: "Cross-border Resale Operations",
+    svc1_desc: "Our active revenue source. We list curated Japanese products on global marketplaces including eBay and Joom, leveraging public listing data from Japanese marketplaces to identify items with international resale potential.",
+    svc1_li1: "Public product listing analysis",
+    svc1_li2: "Cross-marketplace pricing intelligence",
+    svc1_li3: "Manual approval gate for every listing",
+    svc2_title: "AI Automation Tools",
+    svc2_desc: 'We develop software (internally known as "RAKUDA" and "Rakuraku") that automates market research, translation, image inspection, and listing creation for independent cross-border resellers.',
+    svc2_li1: "Multi-marketplace product discovery",
+    svc2_li2: "AI-assisted translation & description",
+    svc2_li3: "Self-hosted, sold as one-time license",
+    svc3_title: "Educational Programs",
+    svc3_desc: "We teach independent resellers how to combine AI tools with cross-border e-commerce. Programs are delivered through proprietary teaching materials and direct mentoring for paying students.",
+    svc3_li1: "Structured curriculum on AI × resale",
+    svc3_li2: "Paid materials & mentoring",
+    svc3_li3: "Built on real-world operations",
+    products_eyebrow: "Our products",
+    products_title: "Our actual tools, running today.",
+    products_desc: "A look at the in-house tools we build, operate, and continuously refine for cross-border resale and adjacent business operations.",
+    prod1_status: "In daily use",
+    prod1_desc: "Cross-border listing management system. Centralizes product catalog, listing operations, seller management, and order tracking across multiple global marketplaces.",
+    prod2_status: "Distributed as paid software",
+    prod2_desc: "Multi-stage research pipeline for cross-border resellers. Public-data collection, market analysis, AI-assisted relevance scoring, image inspection, human approval gate, and AI translation — sold as a one-time license to independent operators.",
+    prod3_status: "In daily use",
+    prod3_desc: "AI-driven marketing analytics dashboard for eBay sellers. Account health monitoring, send-offer targeting, engagement tracking, and revenue analytics with AI-generated recommendations.",
+    prod4_status: "In development",
+    prod4_desc: "Social media post planning and analytics tool. Multi-account workspace, scheduled content planning, post drafts, and engagement metrics — supporting our educational programs and our brand outreach.",
+    about_eyebrow: "About the operator",
+    about_title: "Built by a working seller, <br /> not a marketing team.",
+    about_desc: "Every feature in our tools, every lesson in our programs, is rooted in daily practice on real marketplaces. We are not abstract observers of e-commerce; we are sellers building the tools we ourselves need.",
+    about_field_name: "Legal Name",
+    about_value_name: "NAOKI KABASHIMA",
+    about_field_role: "Role",
+    about_value_role: "Founder & Sole Operator",
+    about_field_address: "Business Address",
+    about_value_address: "6-14-15 Maidashi, Higashi-ku, Fukuoka-shi, Fukuoka 812-0054, Japan",
+    about_value_address_ja: "〒812-0054 福岡県福岡市東区馬出 6-14-15",
+    about_field_email: "Contact Email",
+    about_field_based: "Based In",
+    about_value_based: "Fukuoka, Japan 🇯🇵",
+    about_field_markets: "Primary Marketplaces",
+    about_field_lang: "Languages",
+    comp_eyebrow: "Data & Compliance",
+    comp_title: "Transparent about how we use data.",
+    comp_desc: "Cross-border arbitrage depends on accurate, geo-consistent market data. We use third-party residential proxy services (such as BrightData) strictly within their intended scope.",
+    comp_collect_title: "What we collect",
+    comp_collect_1: "Publicly visible product listings (title, price, condition, shipping)",
+    comp_collect_2: "Publicly displayed seller ratings",
+    comp_collect_3: "Public search results from official search APIs",
+    comp_never_title: "What we never do",
+    comp_never_1: "Log into any third-party user account",
+    comp_never_2: "Collect any private buyer or seller data",
+    comp_never_3: "Automate account creation or any transactional action",
+    comp_never_4: "Bypass any platform's published Terms of Use",
+    comp_why_title: "Why residential proxies are required",
+    comp_why_desc: "Cross-border arbitrage works on data that is the same as what regular Japanese consumers see. Datacenter IPs frequently receive A/B variations, throttled responses, or geo-redirects that distort prices and inventory. Routing through residential connections lets us collect the unmodified consumer-facing view. This is the sole reason we use BrightData's residential proxy network.",
+    contact_eyebrow: "Contact",
+    contact_title: "Get in touch.",
+    contact_desc: "For partnership inquiries, educational program access, or compliance questions, please reach out by email.",
+    contact_lang_note: "Replies in English / 日本語",
+    footer_tag: "Cross-border E-commerce × AI",
+    footer_copy: "© 2026 Naoki Kabashima · Fukuoka, Japan",
+    footer_note: "All product names and trademarks belong to their respective owners.",
+  },
+  ja: {
+    nav_services: "サービス",
+    nav_products: "プロダクト",
+    nav_about: "運営者",
+    nav_compliance: "コンプライアンス",
+    nav_contact: "お問い合わせ",
+    cta_header: "お問い合わせ",
+    hero_tag: "越境EC × AI",
+    hero_title_1: "日本の商品を、世界へ。",
+    hero_title_2: "AI が支える",
+    hero_title_3: "越境EC 自動化。",
+    hero_desc: "RAKUDA は、福岡を拠点に椛島直樹が独立して運営する越境EC 事業です。実践による越境転売、AI を活用した出品自動化、そして独立販売者向けの教育プログラムを一つに統合しています。",
+    hero_cta_primary: "事業内容を見る",
+    hero_cta_secondary: "運営者について",
+    stat_pillars: "事業の柱",
+    stat_marketplaces: "対応マーケット",
+    stat_public: "公開データのみ",
+    profile_name: "椛島 直樹",
+    profile_role: "代表 / 福岡・日本",
+    services_eyebrow: "事業内容",
+    services_title: "3 つの柱を、一つの実践に。",
+    services_desc: "実際の販売活動から得られた知見をツールに反映し、ツールと教育プログラムを通じてその知見を独立販売者のコミュニティに還元しています。",
+    svc1_title: "越境EC 販売事業",
+    svc1_desc: "現在の主要収益源です。日本のマーケットプレイスで公開されている商品データを分析し、海外で需要のある商品を eBay や Joom などのグローバルマーケットに出品しています。",
+    svc1_li1: "公開商品データの分析",
+    svc1_li2: "マーケット横断の価格インテリジェンス",
+    svc1_li3: "全出品に対する手動承認ゲート",
+    svc2_title: "AI 自動化ツール開発",
+    svc2_desc: "市場リサーチ・翻訳・画像精査・出品作成を自動化するソフトウェア（社内名「RAKUDA」「楽々」）を開発・提供しています。独立販売者向けの買い切り型ソフトです。",
+    svc2_li1: "複数マーケット横断の商品発見",
+    svc2_li2: "AI 翻訳と商品説明生成",
+    svc2_li3: "セルフホスト型・買い切りライセンス",
+    svc3_title: "教育プログラム",
+    svc3_desc: "AI ツールと越境EC を組み合わせた実践的なノウハウを、独自の教材と直接メンタリングで提供しています。受講生向けの有料プログラムです。",
+    svc3_li1: "AI × 越境EC の体系的カリキュラム",
+    svc3_li2: "有料教材とメンタリング",
+    svc3_li3: "実運用に基づく内容",
+    products_eyebrow: "プロダクト",
+    products_title: "実際に毎日使っているツールたち。",
+    products_desc: "越境EC とその周辺業務のために、社内で開発・運用・継続改善しているツールをご紹介します。",
+    prod1_status: "日常運用中",
+    prod1_desc: "越境EC 出品管理システム。商品カタログ・出品操作・セラー管理・受注管理を複数のグローバルマーケットに対して一元化します。",
+    prod2_status: "買い切り版として配布",
+    prod2_desc: "越境EC 販売者向けのマルチステージ・リサーチパイプライン。公開データ収集・市場分析・AI 関連性スコアリング・画像精査・人間承認ゲート・AI 翻訳までを統合し、独立販売者向けに買い切り版として提供しています。",
+    prod3_status: "日常運用中",
+    prod3_desc: "eBay セラー向けの AI マーケティング分析ダッシュボード。アカウント健全性監視・Send Offer ターゲット選定・エンゲージメント追跡・売上分析を、AI 提案付きで提供します。",
+    prod4_status: "開発中",
+    prod4_desc: "SNS 投稿計画・分析ツール。マルチアカウントのワークスペース、投稿の事前計画、下書き管理、エンゲージメント計測を備え、教育プログラムやブランド発信を支援します。",
+    about_eyebrow: "運営者について",
+    about_title: "現役の販売者が作る、<br /> 実践に根ざしたサービス。",
+    about_desc: "ツールに搭載されている全ての機能、教育プログラムで教える全ての内容は、毎日のマーケットでの実践から生まれています。私たちは越境EC の傍観者ではなく、自分たちが必要とするツールを自分たちで作る販売者です。",
+    about_field_name: "氏名",
+    about_value_name: "椛島 直樹",
+    about_field_role: "役職",
+    about_value_role: "代表・個人事業主",
+    about_field_address: "所在地",
+    about_value_address: "〒812-0054 福岡県福岡市東区馬出 6-14-15",
+    about_value_address_ja: "6-14-15 Maidashi, Higashi-ku, Fukuoka-shi, Fukuoka 812-0054, Japan",
+    about_field_email: "メールアドレス",
+    about_field_based: "拠点",
+    about_value_based: "福岡県・日本 🇯🇵",
+    about_field_markets: "主要マーケット",
+    about_field_lang: "対応言語",
+    comp_eyebrow: "データとコンプライアンス",
+    comp_title: "データの使い方を、明確に。",
+    comp_desc: "越境EC では、地域による表示差のない正確な市場データが不可欠です。BrightData などの居住型プロキシサービスを、その本来の用途に沿った形でのみ使用しています。",
+    comp_collect_title: "収集している情報",
+    comp_collect_1: "公開されている商品データ（タイトル・価格・状態・送料）",
+    comp_collect_2: "公開されている出品者の評価",
+    comp_collect_3: "公式検索 API による公開検索結果",
+    comp_never_title: "絶対に行わないこと",
+    comp_never_1: "第三者のユーザーアカウントへのログイン",
+    comp_never_2: "個人情報（買い手・売り手）の収集",
+    comp_never_3: "アカウント作成や取引行為の自動化",
+    comp_never_4: "プラットフォーム利用規約の回避",
+    comp_why_title: "なぜ居住型プロキシが必要か",
+    comp_why_desc: "越境EC は「実際に日本の消費者が見ているデータ」を基に判断する必要があります。データセンター IP では A/B テストの変動、応答制限、地域リダイレクトなどで価格や在庫情報に歪みが生じます。居住型接続を経由することで、消費者と同じ視点のデータを正確に収集できます。これが BrightData の居住型プロキシを利用する唯一の理由です。",
+    contact_eyebrow: "お問い合わせ",
+    contact_title: "お気軽にご連絡ください。",
+    contact_desc: "業務提携・教育プログラムへの参加・コンプライアンスに関するご質問など、メールにてご連絡ください。",
+    contact_lang_note: "日本語・英語どちらでも対応可能です",
+    footer_tag: "越境EC × AI",
+    footer_copy: "© 2026 椛島 直樹 · 福岡県, 日本",
+    footer_note: "記載の商品名・商標は各権利者に帰属します。",
+  },
+};
+
+function setLang(lang) {
+  if (!TRANSLATIONS[lang]) return;
+  document.body.classList.add('lang-switching');
+  setTimeout(() => {
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const key = el.getAttribute('data-i18n');
+      if (TRANSLATIONS[lang][key] !== undefined) {
+        el.innerHTML = TRANSLATIONS[lang][key];
+      }
+    });
+    // Toggle button state
+    document.getElementById('lang-en').classList.toggle('active', lang === 'en');
+    document.getElementById('lang-ja').classList.toggle('active', lang === 'ja');
+    // Persist
+    try { localStorage.setItem('rakuda_lang', lang); } catch (e) {}
+    document.body.classList.remove('lang-switching');
+  }, 100);
+}
+
+// Initial language: localStorage > browser > en
+(function initLang() {
+  let lang = 'en';
+  try {
+    const saved = localStorage.getItem('rakuda_lang');
+    if (saved && TRANSLATIONS[saved]) lang = saved;
+    else if (navigator.language && navigator.language.toLowerCase().startsWith('ja')) lang = 'ja';
+  } catch (e) {}
+  setLang(lang);
+})();
+</script>
+
+</body>
+</html>
